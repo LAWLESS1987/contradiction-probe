@@ -152,5 +152,31 @@ rc, out, err = run("present.py", good, recordings, "7", prefix)
 check("present.py CLI: a well-formed packet writes the scorer packet and the code map, exit 0",
       rc == 0 and os.path.exists(prefix + "-scorer.json") and os.path.exists(prefix + "-codemap.json"))
 
+# 2026-12-05 (improvement loop, Codex finding C2): one id on two cases sealed as 2 cases and scored as 1.
+# Both entry points must refuse it and name the id; the same cases with their own ids must still pass.
+dup_cases = [
+    {"id": "D1", "type": "contradiction", "statement": "The bridge was finished in March."},
+    {"id": "D1", "type": "near-miss", "statement": "The bridge was repainted in March."},
+]
+dup = write("dup.json", dict(PACKET, cases=dup_cases))
+distinct = write("distinct.json", dict(PACKET, cases=[dup_cases[0], dict(dup_cases[1], id="D2")]))
+kind, msg = outcome(lambda: seal.commitments(dup))
+check("seal: a repeated case id is refused and named (was sealed as 2 cases)", kind == "ValueError" and "'D1'" in msg)
+kind, val = outcome(lambda: seal.commitments(distinct))
+check("seal: the same two cases with their own ids still seal as 2", kind == "ok" and val["n_cases"] == 2)
+kind, msg = outcome(lambda: score.key_from_sealed(dup))
+check("score.key_from_sealed: a repeated case id is refused and named (was a 1-case key)",
+      kind == "ValueError" and "'D1'" in msg)
+kind, val = outcome(lambda: score.key_from_sealed(distinct))
+check("score.key_from_sealed: distinct ids give a 2-case key", kind == "ok" and len(val) == 2)
+grades = write("grades.json", {"s1": {"D1": "FLAGGED"}})
+rc, out, err = run("score.py", dup, grades)
+check("score.py CLI: a repeated case id -> a message and a non-zero exit, no traceback, no report",
+      clean_refusal(rc, err, "D1") and "hit_rate" not in out)
+rc, out, err = run("seal.py", dup)
+check("seal.py CLI: a repeated case id -> a message and a non-zero exit, no traceback", clean_refusal(rc, err, "D1"))
+rc, out, err = run("score.py", distinct, write("grades2.json", {"s1": {"D1": "FLAGGED", "D2": "NOT FLAGGED"}}))
+check("score.py CLI: distinct ids still score, exit 0", rc == 0 and "hit_rate" in out)
+
 print("\n%d failing checks" % n_fail)
 sys.exit(1 if n_fail else 0)

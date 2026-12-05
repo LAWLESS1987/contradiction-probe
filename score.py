@@ -47,6 +47,27 @@ def check_case_types(cases: list) -> None:
                          % (", ".join("%s=%r" % x for x in bad), ", ".join(TYPES)))
 
 
+def key_from_cases(cases: list) -> dict:
+    """The scoring key {case_id: type} for a packet's cases. Refuses a repeated case id, naming it.
+
+    2026-12-05 (improvement loop, Codex finding C2): a dict built straight from the cases kept only the LAST case
+    with a given id. A packet with one id on a contradiction and on a near-miss sealed as 2 cases and scored as
+    1, so the report's denominator and case mix differed from the seal's with no warning. seal.py, the command
+    line below and key_from_sealed all build the key here, so they cannot disagree about it.
+    """
+    check_case_types(cases)
+    seen, repeated = set(), []
+    for c in cases:
+        cid = c.get("id")
+        if cid in seen and cid not in repeated:
+            repeated.append(cid)
+        seen.add(cid)
+    if repeated:
+        raise ValueError("repeated case id(s): %s (each case needs its own id)"
+                         % ", ".join(repr(x) for x in repeated))
+    return {c["id"]: c["type"] for c in cases}
+
+
 def counted_grade(grades: dict, cid) -> str:
     """The grade counted for one case. No grade -- the id absent from the sheet, or an explicit null -- counts
     as UNRESOLVED (the documented conservative policy). score_one and cohens_kappa both read a sheet through
@@ -154,7 +175,7 @@ def _load(p):
 
 def key_from_sealed(sealed_path: str) -> dict:
     packet = _load(sealed_path)
-    return {c["id"]: c["type"] for c in packet["cases"]}
+    return key_from_cases(packet["cases"])
 
 
 if __name__ == "__main__":
@@ -162,7 +183,11 @@ if __name__ == "__main__":
         print("usage: python -I score.py <sealed.json|key.json> <grades.json> [baselines.json]")
         sys.exit(2)
     first = _load(sys.argv[1])
-    key = {c["id"]: c["type"] for c in first["cases"]} if "cases" in first else first
+    try:
+        key = key_from_cases(first["cases"]) if "cases" in first else first
+    except ValueError as e:
+        print("refused: %s" % e, file=sys.stderr)
+        sys.exit(2)
     grades = _load(sys.argv[2])
     baselines = _load(sys.argv[3]) if len(sys.argv) >= 4 else None
     print(json.dumps(report(key, grades, baselines), indent=2))

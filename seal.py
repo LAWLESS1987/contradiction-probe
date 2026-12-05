@@ -14,7 +14,7 @@ import sys
 
 # `python -I seal.py` leaves this file's folder off the import path; score.py lives beside it.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from score import check_case_types, is_control  # noqa: E402  -- the one list of case types (score.TYPES)
+from score import check_case_types, is_control, key_from_cases  # noqa: E402  -- the one list of case types (score.TYPES)
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -43,6 +43,9 @@ def commitments(sealed_path: str) -> dict:
     # A typo'd type used to be counted as a control, so the committed counts could be wrong with no warning.
     # Refuse it, against the same list the scorer uses. Raises ValueError naming the case.
     check_case_types(cases)
+    # A repeated id sealed as two cases while the scorer kept one (2026-12-05, C2). Refuse it here too, with the
+    # scorer's own function, so the committed counts and the scored key always describe the same cases.
+    key_from_cases(cases)
     return {
         "sealed_packet_sha256": packet_sha,
         "sealed_packet_bytes": nbytes,
