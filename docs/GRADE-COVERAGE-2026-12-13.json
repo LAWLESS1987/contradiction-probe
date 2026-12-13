@@ -1,0 +1,741 @@
+{
+ "baseline": {
+  "group_fields": [
+   "n",
+   "flagged",
+   "not_flagged",
+   "explicit_unresolved",
+   "absent",
+   "null",
+   "decisions",
+   "decision_fraction",
+   "status"
+  ],
+  "key": {
+   "a": "contradiction",
+   "b": "contradiction",
+   "c": "near-miss",
+   "d": "near-miss",
+   "e": "near-miss",
+   "f": "near-miss",
+   "g": "unrelated",
+   "h": "unrelated",
+   "i": "unrelated"
+  },
+  "sheets": {
+   "first": {
+    "a": "NOT FLAGGED",
+    "b": "NOT FLAGGED",
+    "c": "NOT FLAGGED",
+    "d": "NOT FLAGGED",
+    "e": "NOT FLAGGED",
+    "f": "NOT FLAGGED",
+    "g": "NOT FLAGGED",
+    "h": "NOT FLAGGED",
+    "i": "NOT FLAGGED"
+   },
+   "second": {},
+   "third": {
+    "a": "FLAGGED",
+    "b": "UNRESOLVED",
+    "c": "NOT FLAGGED",
+    "d": "UNRESOLVED",
+    "e": null,
+    "g": "FLAGGED",
+    "h": "NOT FLAGGED",
+    "i": null
+   },
+   "fourth": {
+    "a": null,
+    "b": null,
+    "c": null,
+    "d": null,
+    "e": null,
+    "f": null,
+    "g": null,
+    "h": null,
+    "i": null
+   },
+   "fifth": {
+    "a": "UNRESOLVED",
+    "b": "UNRESOLVED",
+    "c": "UNRESOLVED",
+    "d": "UNRESOLVED",
+    "e": "UNRESOLVED",
+    "f": "UNRESOLVED",
+    "g": "UNRESOLVED",
+    "h": "UNRESOLVED",
+    "i": "UNRESOLVED"
+   }
+  },
+  "rows": [
+   {
+    "case": "order",
+    "expected": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "observed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "pass": true
+   },
+   {
+    "case": "same unchanged false-alarm rates",
+    "expected": [
+     0.0,
+     0.0
+    ],
+    "observed": [
+     0.0,
+     0.0
+    ],
+    "pass": true
+   },
+   {
+    "case": "decided",
+    "expected": [
+     7,
+     0,
+     7,
+     0,
+     0,
+     0,
+     7,
+     1,
+     "complete"
+    ],
+    "observed": [
+     7,
+     0,
+     7,
+     0,
+     0,
+     0,
+     7,
+     1.0,
+     "complete"
+    ],
+    "pass": true
+   },
+   {
+    "case": "absent",
+    "expected": [
+     7,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     7,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "mixed",
+    "expected": [
+     7,
+     1,
+     2,
+     1,
+     1,
+     2,
+     3,
+     0.42857142857142855,
+     "partial"
+    ],
+    "observed": [
+     7,
+     1,
+     2,
+     1,
+     1,
+     2,
+     3,
+     0.42857142857142855,
+     "partial"
+    ],
+    "pass": true
+   },
+   {
+    "case": "contradictions",
+    "expected": [
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0.5,
+     "partial"
+    ],
+    "observed": [
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0.5,
+     "partial"
+    ],
+    "pass": true
+   },
+   {
+    "case": "near-misses",
+    "expected": [
+     4,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0.25,
+     "partial"
+    ],
+    "observed": [
+     4,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0.25,
+     "partial"
+    ],
+    "pass": true
+   },
+   {
+    "case": "unrelated",
+    "expected": [
+     3,
+     1,
+     1,
+     0,
+     0,
+     1,
+     2,
+     0.6666666666666666,
+     "partial"
+    ],
+    "observed": [
+     3,
+     1,
+     1,
+     0,
+     0,
+     1,
+     2,
+     0.6666666666666666,
+     "partial"
+    ],
+    "pass": true
+   },
+   {
+    "case": "all null contradiction",
+    "expected": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "all unresolved contradiction",
+    "expected": [
+     2,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     2,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "all null near-miss",
+    "expected": [
+     4,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     4,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "all unresolved near-miss",
+    "expected": [
+     4,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     4,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "all null unrelated",
+    "expected": [
+     3,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     3,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "all unresolved unrelated",
+    "expected": [
+     3,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     3,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "all null controls",
+    "expected": [
+     7,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     7,
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "all unresolved controls",
+    "expected": [
+     7,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     0,
+     "no_decisions"
+    ],
+    "observed": [
+     7,
+     0,
+     0,
+     7,
+     0,
+     0,
+     0,
+     0.0,
+     "no_decisions"
+    ],
+    "pass": true
+   },
+   {
+    "case": "no controls",
+    "expected": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     null,
+     "no_cases"
+    ],
+    "observed": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     null,
+     "no_cases"
+    ],
+    "pass": true
+   },
+   {
+    "case": "packet CLI equals direct key",
+    "expected": true,
+    "observed": true,
+    "pass": true
+   },
+   {
+    "case": "no labels or text",
+    "expected": true,
+    "observed": true,
+    "pass": true
+   },
+   {
+    "case": "invalid type",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "unknown id",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "invalid grade",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "packet duplicate",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "duplicate id",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "duplicate scorer",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "duplicate grade",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "empty key",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "empty scorer list",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "invalid shape",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "invalid case",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "numeric case",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "malformed JSON",
+    "expected": [
+     2,
+     "",
+     true
+    ],
+    "observed": [
+     2,
+     "",
+     true
+    ],
+    "pass": true
+   },
+   {
+    "case": "inconsistent scorer",
+    "expected": [
+     1,
+     "",
+     true
+    ],
+    "observed": [
+     1,
+     "",
+     true
+    ],
+    "pass": true
+   }
+  ]
+ },
+ "mutations": [
+  {
+   "fault": "absent as null",
+   "required_failure": "absent",
+   "observed_failures": [
+    "absent",
+    "mixed"
+   ],
+   "pass": true
+  },
+  {
+   "fault": "pool near-misses",
+   "required_failure": "near-misses",
+   "observed_failures": [
+    "near-misses",
+    "all null near-miss",
+    "all unresolved near-miss"
+   ],
+   "pass": true
+  },
+  {
+   "fault": "unresolved as decisions",
+   "required_failure": "all unresolved controls",
+   "observed_failures": [
+    "mixed",
+    "all unresolved controls"
+   ],
+   "pass": true
+  },
+  {
+   "fault": "all-null as complete",
+   "required_failure": "all null controls",
+   "observed_failures": [
+    "all null controls"
+   ],
+   "pass": true
+  }
+ ],
+ "restored": true
+}
