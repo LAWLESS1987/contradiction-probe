@@ -19,3 +19,5 @@ jobs:
         run: python -I tests/test_packet_tools.py
       - name: research-grade checks (self-test, retractions, claims index, manifest)
         run: python -I research_grade.py
+      - name: post-reveal grade coverage and planted faults
+        run: python -I tests/drive_grade_coverage.py

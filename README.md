@@ -69,6 +69,31 @@ python -I score.py sealed/<probe>.json grades.json baselines.json
 
 Stdlib only; no dependencies.
 
+## Did the scorer make a decision?
+
+After reveal, the operator can check how much of the score came from
+explicit decisions. Use the same packet or key and case-ID grade sheets
+as the scorer. Keep this output private with the run.
+
+```
+python -I grade_coverage.py sealed/<probe>.json grades.json
+```
+
+Each entry uses the scorer's position in the input file, starting at one.
+Read `by_type` for contradictions, near-misses and unrelated statements.
+`controls` combines the latter two, so do not add it to those counts.
+Only FLAGGED and NOT FLAGGED count toward `decisions`. Explicit UNRESOLVED,
+an absent ID and a JSON null each have their own count. The denominator is
+all keyed cases in the group. A populated group with zero decisions shows
+`no_decisions` and a zero fraction. An empty group shows `no_cases` and a
+null fraction. A complete sheet can still be wrong.
+
+This optional diagnostic leaves `score.py` unchanged. It requires a nonempty
+key with string IDs, at least one scorer and unique JSON keys. It cannot
+establish why a grade is missing or whether the session was independent.
+Use `python -I tests/drive_grade_coverage.py --json` to replay the
+[synthetic controls and planted faults](docs/GRADE-COVERAGE-2026-12-13.json).
+
 ## Auditability baseline
 
 ```
