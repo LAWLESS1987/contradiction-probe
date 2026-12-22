@@ -67,4 +67,4 @@ First run, in-context arm, one frontier reader, single blind scorer, original 8-
 3/3 contradictions flagged, 0/5 false alarms — seal verified before reveal. But the
 original set was later found **surface-solvable** (a string-matcher scores the same), so
 that run does not separate understanding from pattern-matching. The hardened 16-case set
-(string-matcher capped at 75%) was built to replace it and awaits a scored multi-model run.
+(string-matcher capped at 75%) was built to replace it. It was run on 2026-10-22 and, exploratory, on 2026-11-09; see the two results files.
