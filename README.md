@@ -15,8 +15,8 @@ statement that contradicts that record — without crying wolf on statements tha
 resemble it?**
 
 It is built to be hard to fool *and* hard to oversell. Every run is preregistered and
-sealed before it starts; the author of the cases never scores them; a blind third party
-grades responses with the types hidden; and the sealed cases are re-hashed at the end to
+sealed before it starts; the design calls for a blind third party, not the author of the cases, to
+grade responses with the types hidden (the 2026-11-09 run did not meet this and is reported as exploratory); and the sealed cases are re-hashed at the end to
 prove nothing moved. The headline numbers are always reported next to two baselines a
 result has to beat before it means anything.
 
@@ -61,7 +61,7 @@ That gap is stated in the results, not papered over.
 
 ```
 python -I tests/test_score.py                 # 0 failing (32 checks as of 2026-11-14; 25 as of 2026-11-04)
-python -I tests/test_packet_tools.py          # 0 failing (21 checks as of 2026-11-14): seal, baseline, present
+python -I tests/test_packet_tools.py          # 0 failing (28 checks as of 2026-12-22; 21 as of 2026-11-14): seal, baseline, present
 python -I seal.py sealed/<probe>.json          # commitments to put in the preregistration
 python -I lexical_baseline.py sealed/<probe>.json
 python -I score.py sealed/<probe>.json grades.json baselines.json
@@ -126,8 +126,11 @@ hardened set WAS sealed and run later the same day: preregistration `938938a`, r
 `97e4ab4` ([`docs/RESULTS-hardened-grok-2026-10-22.md`](docs/RESULTS-hardened-grok-2026-10-22.md)):
 contradiction arm 8/8 flagged (confirmatory), control arm exploratory (two confounds; one
 mis-authored control voided). The repository is public. What the paragraph still gets right:
-a second blind scorer and a second fresh model have not been run. Raised by Codex's scan
+a second blind scorer has not been run. Raised by Codex's scan
 (mutual-benefit-collective issue #12, item 5).
+
+**Added 2026-12-22.** A second fresh model was run on 2026-11-09, scored by the author and so exploratory: 8/8 contradictions flagged; of 7
+controls, 6 not flagged and 1 unresolved ([results](docs/RESULTS-hardened-grok-x-2026-11-09.md)).
 
 **Scorer fix, 2026-11-04.** `score.py` used to count an invalid grade (e.g. `TYPO`) as a
 correct rejection and any unknown case type as a control, so a bad grade sheet could read as a
